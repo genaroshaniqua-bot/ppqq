@@ -1,0 +1,692 @@
+{
+  "version": 1,
+  "count": 12,
+  "items": [
+    {
+      "id": "weiming-ai-20261130-standee",
+      "title": "银紫长发角色的亚克力立牌效果图",
+      "image_url": "/images/lobby-generated/standee.webp",
+      "width": 1254,
+      "height": 1254,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "周边设计",
+      "tags": [
+        "周边设计",
+        "银发",
+        "长发",
+        "材质效果"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "材质效果",
+          "赛璐璐效果",
+          "实物效果示意"
+        ],
+        "traits": [
+          "银发",
+          "长发",
+          "紫眼",
+          "哥特服装"
+        ],
+        "tones": [
+          "紫色系",
+          "米白色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#standee",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#standee",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "c4029398836a0b3fc14573de535a675beea388e18ee3e5b734ba30c5b042cec0",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "3e0161069951fa3f8164221a80216e3b8fecdd6719baf0467a84370eddba6149",
+        "prompt_key": "standee",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-poster",
+      "title": "蓝发角色插画的装裱海报效果图",
+      "image_url": "/images/lobby-generated/poster.webp",
+      "width": 1254,
+      "height": 1254,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "海报",
+      "tags": [
+        "海报",
+        "蓝发",
+        "长发",
+        "细线效果"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "细线效果",
+          "柔光效果",
+          "实物效果示意"
+        ],
+        "traits": [
+          "蓝发",
+          "长发",
+          "花卉"
+        ],
+        "tones": [
+          "蓝色系",
+          "米白色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#poster",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#poster",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "71e63ea845f23b77296061ef4c70154891c4514cae30d0fe53f9dd42fdbb0083",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "6b0859ae12ca08029757f6c4d8b5b12bab1d9df223a331c7f030e2720a2d7d30",
+        "prompt_key": "poster",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-avatar",
+      "title": "黑发蓝眼角色在手机头像中的应用效果图",
+      "image_url": "/images/lobby-generated/avatar.webp",
+      "width": 1254,
+      "height": 1254,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "头像",
+      "tags": [
+        "头像",
+        "黑发",
+        "短发",
+        "赛璐璐效果"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "赛璐璐效果",
+          "头像应用",
+          "实物效果示意"
+        ],
+        "traits": [
+          "黑发",
+          "短发",
+          "蓝眼"
+        ],
+        "tones": [
+          "蓝色系",
+          "米白色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#avatar",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#avatar",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "ceb4219643e3e3029ba2fd11f19b5b41b8e06ef66536ccd589ca47239ac7b40f",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "9048aa7045f9ac01b75cb724fa82f5154399e2464f75ec03759ac6eb998be670",
+        "prompt_key": "avatar",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-badge",
+      "title": "青发金眼角色的三款表情徽章效果图",
+      "image_url": "/images/lobby-generated/badge.webp",
+      "width": 1254,
+      "height": 1254,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "表情徽章",
+      "tags": [
+        "表情徽章",
+        "青发",
+        "长发",
+        "细线效果"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "细线效果",
+          "表情设计",
+          "实物效果示意"
+        ],
+        "traits": [
+          "青发",
+          "长发",
+          "金眼",
+          "表情变化"
+        ],
+        "tones": [
+          "薄荷绿色系",
+          "粉色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#badge",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#badge",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "8cff636b5879129f9a81fc9be0f09ded6171effca4fc9f0a3a78973079dab818",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "55a829af5d6aa315304b9d2ded657623e8811f982d8a2780b6a4e644597944f2",
+        "prompt_key": "badge",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-character",
+      "title": "银发星象学者的正背面与面部角色设定",
+      "image_url": "/images/lobby-generated/character.webp",
+      "width": 1536,
+      "height": 1024,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "角色设定",
+      "tags": [
+        "角色设定",
+        "银发",
+        "长发",
+        "赛璐璐效果"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "赛璐璐效果",
+          "角色多视图",
+          "细线效果"
+        ],
+        "traits": [
+          "银发",
+          "长发",
+          "金眼",
+          "眼镜",
+          "男性角色"
+        ],
+        "tones": [
+          "深蓝色系",
+          "金色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#character",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#character",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "15de185ad4823617d9548d46f2c4b11fac095c14951f2ada998e7f412b1fb847",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "01420bfd723ee609681e3a31fa3d18c5629572755234d91b3de1725c68701022",
+        "prompt_key": "character",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-live2d",
+      "title": "银蓝发虚拟形象在直播屏幕中的应用示意",
+      "image_url": "/images/lobby-generated/live2d.webp",
+      "width": 1254,
+      "height": 1254,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "Live2D",
+      "tags": [
+        "Live2D",
+        "蓝发",
+        "长发",
+        "形象设计"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "形象设计",
+          "表情设计",
+          "应用效果示意"
+        ],
+        "traits": [
+          "蓝发",
+          "长发",
+          "紫眼",
+          "舞台服装"
+        ],
+        "tones": [
+          "紫色系",
+          "蓝色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#live2d",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。 仅展示形象或外观，不提供可运行的 Live2D / 3D 模型文件。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#live2d",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "d297b47f5edc2c432fb1f1e1060f224e4c4dd08a84db80bd9db62ccf3fa3776c",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "f4922da8d7c7c35e7289610dd24934b5eda734cd7de0e7831569903aa1ec56b1",
+        "prompt_key": "live2d",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-scene",
+      "title": "海边温室书房与远处城市的场景插画",
+      "image_url": "/images/lobby-generated/scene.webp",
+      "width": 1536,
+      "height": 1024,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "场景",
+      "tags": [
+        "场景",
+        "无人场景",
+        "温室",
+        "环境绘制效果"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "环境绘制效果",
+          "空间透视",
+          "逆光效果"
+        ],
+        "traits": [
+          "无人场景",
+          "温室",
+          "书房",
+          "海景"
+        ],
+        "tones": [
+          "蓝色系",
+          "金色系",
+          "绿色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#scene",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#scene",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "5fe06b5c21769a3b35801418b7765f132ba18e627118c891597e79847018a058",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "70fee22911e178e1d2423d598740801e51303f3cdd40ee1bfed721a06b512aa4",
+        "prompt_key": "scene",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-comic",
+      "title": "画室中绘画与送茶的四格黑白漫画",
+      "image_url": "/images/lobby-generated/comic.webp",
+      "width": 1024,
+      "height": 1536,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "漫画",
+      "tags": [
+        "漫画",
+        "黑发",
+        "短发",
+        "黑白线稿效果"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "黑白线稿效果",
+          "网点效果",
+          "分镜叙事"
+        ],
+        "traits": [
+          "黑发",
+          "短发",
+          "双人",
+          "画室"
+        ],
+        "tones": [
+          "黑白色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#comic",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#comic",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "bd27e482a83f48171b8839a0213f66aca7146957aa19de0770f35697ee456fd1",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "40f76b23a31f12bbd0fbf7b97d9fdd2bc095179920680c6b2a7e8d9550162809",
+        "prompt_key": "comic",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-pixel",
+      "title": "蓝紫夜色中的植物书房与读书角色",
+      "image_url": "/images/lobby-generated/pixel.webp",
+      "width": 1254,
+      "height": 1254,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "像素画",
+      "tags": [
+        "像素画",
+        "银发",
+        "短发",
+        "像素风效果"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "像素风效果",
+          "点阵细节",
+          "夜景光影"
+        ],
+        "traits": [
+          "银发",
+          "短发",
+          "书房",
+          "植物"
+        ],
+        "tones": [
+          "蓝紫色系",
+          "金色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#pixel",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#pixel",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "95ec8d6c062b4616602675642004345e9c354bd1d470eb96bf6398e175a15cc3",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "676905db2073d5cef65052c51f86f41935dcc42a22d95c8f8065ca975d1efa3d",
+        "prompt_key": "pixel",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-model",
+      "title": "蓝发金眼天文学者的手办模型渲染效果示意",
+      "image_url": "/images/lobby-generated/model.webp",
+      "width": 1254,
+      "height": 1254,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "3D模型",
+      "tags": [
+        "3D模型",
+        "蓝发",
+        "长发",
+        "3D渲染效果"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "3D渲染效果",
+          "材质效果",
+          "实物效果示意"
+        ],
+        "traits": [
+          "蓝发",
+          "长发",
+          "金眼",
+          "星象服饰"
+        ],
+        "tones": [
+          "深蓝色系",
+          "米白色系",
+          "金色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#model",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。 仅展示形象或外观，不提供可运行的 Live2D / 3D 模型文件。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#model",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "aa687551d327930650a14a231df010ee8aa471e171e74931288c9499920b18ae",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "063e0986e00dd17627e9d16fa8721b6e32b50d5524de45327e064e2ec7a4b3b7",
+        "prompt_key": "model",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-book",
+      "title": "银发星象学者设定图的印刷设定集应用效果图",
+      "image_url": "/images/lobby-generated/book.webp",
+      "width": 1254,
+      "height": 1254,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "角色设定",
+      "tags": [
+        "角色设定",
+        "银发",
+        "长发",
+        "角色多视图"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "角色多视图",
+          "细线效果",
+          "实物效果示意"
+        ],
+        "traits": [
+          "银发",
+          "长发",
+          "金眼",
+          "眼镜",
+          "男性角色"
+        ],
+        "tones": [
+          "深蓝色系",
+          "金色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#book",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#book",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "47be1610e9517979aced005945182e7f8b2e603192c93e5b9360268a3cf15443",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "69716767265d43476209685b6fe39f9afaa914f590069232cfe3180b04564bdf",
+        "prompt_key": "book",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    },
+    {
+      "id": "weiming-ai-20261130-shirt",
+      "title": "粉发绿眼角色插画的棉质T恤印花效果图",
+      "image_url": "/images/lobby-generated/shirt.webp",
+      "width": 1254,
+      "height": 1254,
+      "artist_name": "WEIMING · AI 创作",
+      "category": "周边设计",
+      "tags": [
+        "周边设计",
+        "粉发",
+        "短发",
+        "印花设计"
+      ],
+      "creation_kind": "ai",
+      "facets": {
+        "techniques": [
+          "印花设计",
+          "细线效果",
+          "实物效果示意"
+        ],
+        "traits": [
+          "粉发",
+          "短发",
+          "绿眼",
+          "花卉"
+        ],
+        "tones": [
+          "米白色系",
+          "粉色系",
+          "绿色系"
+        ],
+        "origin": {
+          "kind": "original",
+          "name": "原创设定 · AI 生成",
+          "characters": [],
+          "evidence_url": "https://ppqq.vercel.app/legal/showcase-assets#shirt",
+          "note": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+        }
+      },
+      "attribution": {
+        "creator": "WEIMING · AI 创作",
+        "source_url": "https://ppqq.vercel.app/legal/showcase-assets#shirt",
+        "license": "生成来源与使用说明",
+        "license_url": "https://ppqq.vercel.app/legal/showcase-assets",
+        "changes": "以原始生成尺寸转换为 WebP 展示；未裁切、未放大。",
+        "creation_evidence": "由本次会话的内置图像工具生成，完整提示词与文件摘要保存在生成记录中。",
+        "origin_type": "generated"
+      },
+      "file_sha256": "0ce9c134d12bb68fbace4fa5172e48868d7a666db8e2659c95e2cdf0504e2a05",
+      "generation": {
+        "tool": "built-in image_gen",
+        "generated_on": "2026-11-30",
+        "original_sha256": "39c4f355e0fa0f677f17fd4e37871ea712f771f70dda526493e985cb1b692876",
+        "prompt_key": "shirt",
+        "terms_url": "https://openai.com/policies/terms-of-use/"
+      }
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { LobbyGallery, type LobbyItem } from "@/components/lobby/LobbyGallery";
 import { resolvePortfolioImage } from "@/lib/portfolio-media";
+import generatedRecords from "@/data/lobby-generated.json";
 import curatedRecords from "@/data/lobby-curated.json";
 
-const licensedCurated = curatedRecords.map((item) => ({
+const licensedCurated = [...curatedRecords.slice(0, 4), ...generatedRecords, ...curatedRecords.slice(4)].map((item) => ({
   ...item, artist_id: "", artist_avatar: null, visibility: "public", access_price: 0,
   created_at: "2026-11-25T00:00:00.000Z", source: "curated"
 })) as LobbyItem[];

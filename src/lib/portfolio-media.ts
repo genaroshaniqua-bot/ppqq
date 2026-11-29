@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-const fallbackImage = "/images/lobby-posters/poster-01.jpg";
+const fallbackImage = "/images/portfolio-placeholder.svg";
 
 export function portfolioObjectPath(reference: string) {
   if (!reference) return "";

@@ -2,11 +2,13 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { communityEnabled } from "@/lib/community";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, Eye, Images, LoaderCircle, LockKeyhole, Search, Sparkles, UserRound, X } from "lucide-react";
+import { ArrowUpRight, Eye, Images, LoaderCircle, LockKeyhole, MessageCircle, Search, Sparkles, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { DiscussionPanel } from "@/components/community/DiscussionPanel";
 import { signPortfolioImage } from "@/lib/portfolio-media";
 
 export type LobbyItem = {
@@ -22,7 +24,7 @@ export type LobbyItem = {
   };
   attribution?: {
     creator: string; source_url: string; license: string; license_url: string;
-    changes: string; creation_evidence: string;
+    changes: string; creation_evidence: string; origin_type?: "generated";
   };
 };
 
@@ -68,7 +70,7 @@ export function LobbyGallery({ items }: { items: LobbyItem[] }) {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") setSelectedItem(null);
       if (event.key !== "Tab") return;
-      const controls = dialogRef.current?.querySelectorAll<HTMLElement>('button, a[href], [tabindex="0"]');
+      const controls = dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]');
       if (!controls?.length) return;
       const first = controls[0]; const last = controls[controls.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
@@ -82,7 +84,7 @@ export function LobbyGallery({ items }: { items: LobbyItem[] }) {
     };
   }, [selectedItem]);
 
-  const categories = categoryOrder;
+  const categories = categoryOrder.filter(category => category === "全部" || category !== "其他" || items.some(item => item.category === category));
   const facetOptions = useMemo(() => {
     const unique = (values: string[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b, "zh-CN"));
     return {
@@ -181,14 +183,14 @@ export function LobbyGallery({ items }: { items: LobbyItem[] }) {
     <div className="mt-6 columns-1 gap-5 sm:columns-2 lg:columns-3 xl:columns-4">{filtered.map((item) => {
       const canView = item.visibility === "public" || unlocked.includes(item.id);
       const displayImage = unlockedImages[item.id] ?? item.image_url;
-      return <article data-creation={item.creation_kind ?? "unknown"} data-work-id={item.id} key={item.id} className="group mb-5 break-inside-avoid overflow-hidden rounded-[26px] border border-line bg-white shadow-soft transition hover:-translate-y-1 hover:border-purple/35"><div className="relative overflow-hidden bg-bg"><button type="button" onClick={() => canView && setSelectedItem({ ...item, image_url: displayImage })} disabled={!canView} aria-label={canView ? `打开作品：${item.title}` : undefined} className="block w-full cursor-zoom-in disabled:cursor-default"><img width={item.width} height={item.height} loading="lazy" decoding="async" src={displayImage} alt={canView ? item.title : "付费作品预览"} className={`h-auto w-full transition duration-500 group-hover:scale-[1.02] ${canView ? "" : "scale-110 blur-2xl"}`} /></button>{!canView ? <div className="absolute inset-0 grid min-h-60 place-items-center bg-ink/44 p-6 text-center text-white"><div><LockKeyhole className="mx-auto" /><p className="mt-3 text-sm font-black">{item.access_price} 点解锁</p><Button type="button" disabled onClick={() => setPendingUnlock(item)} className="mt-3 bg-lime text-ink">{loadingId === item.id ? <LoaderCircle size={15} className="animate-spin" /> : <Eye size={15} />}付费解锁暂未开放</Button></div></div> : <span className="absolute left-3 top-3 rounded-pill bg-white/90 px-3 py-1.5 text-[11px] font-black text-ink shadow-soft">{item.category}</span>}<span className={`pointer-events-none absolute right-3 top-3 rounded-pill px-3 py-1.5 text-xs font-black shadow-soft ${item.creation_kind === "ai" ? "bg-ink text-white" : item.creation_kind === "human" ? "bg-white/95 text-purple" : "bg-white/95 text-muted"}`}>{creationLabel(item)}</span></div><div className="p-4"><div className="flex items-start justify-between gap-3"><div><h2 className="font-display text-xl font-black">{item.title}</h2>{item.artist_id ? <Link href={`/artists/${item.artist_id}`} className="mt-1 inline-flex items-center gap-1 text-xs font-black text-purple">{item.artist_name}<ArrowUpRight size={12} /></Link> : <p className="mt-1 text-xs font-black text-purple">{item.artist_name}</p>}</div>{item.visibility === "paid" ? <LockKeyhole size={15} className="mt-1 shrink-0 text-purple" /> : <Eye size={15} className="mt-1 shrink-0 text-primary" />}</div><div className="mt-3 flex flex-wrap gap-1.5">{item.tags.slice(0, 5).map((tag) => <button key={tag} type="button" onClick={() => setQuery(tag)} className="rounded-pill bg-bg px-2.5 py-1 text-[11px] font-bold text-muted hover:text-ink">#{tag}</button>)}</div></div></article>;
+      return <article data-creation={item.creation_kind ?? "unknown"} data-work-id={item.id} key={item.id} className="group mb-5 break-inside-avoid overflow-hidden rounded-[26px] border border-line bg-white shadow-soft transition hover:-translate-y-1 hover:border-purple/35"><div className="relative overflow-hidden bg-bg"><button type="button" onClick={() => canView && setSelectedItem({ ...item, image_url: displayImage })} disabled={!canView} aria-label={canView ? `打开作品：${item.title}` : undefined} className="block w-full cursor-zoom-in disabled:cursor-default"><img width={item.width} height={item.height} loading="lazy" decoding="async" src={displayImage} alt={canView ? item.title : "付费作品预览"} className={`h-auto w-full transition duration-500 group-hover:scale-[1.02] ${canView ? "" : "scale-110 blur-2xl"}`} /></button>{!canView ? <div className="absolute inset-0 grid min-h-60 place-items-center bg-ink/44 p-6 text-center text-white"><div><LockKeyhole className="mx-auto" /><p className="mt-3 text-sm font-black">{item.access_price} 点解锁</p><Button type="button" disabled onClick={() => setPendingUnlock(item)} className="mt-3 bg-lime text-ink">{loadingId === item.id ? <LoaderCircle size={15} className="animate-spin" /> : <Eye size={15} />}付费解锁暂未开放</Button></div></div> : <span className="absolute left-3 top-3 rounded-pill bg-white/90 px-3 py-1.5 text-[11px] font-black text-ink shadow-soft">{item.category}</span>}<span className={`pointer-events-none absolute right-3 top-3 rounded-pill px-3 py-1.5 text-xs font-black shadow-soft ${item.creation_kind === "ai" ? "bg-ink text-white" : item.creation_kind === "human" ? "bg-white/95 text-purple" : "bg-white/95 text-muted"}`}>{creationLabel(item)}</span></div><div className="p-4"><div className="flex items-start justify-between gap-3"><div><h2 className={item.source === "curated" ? "sr-only" : "font-display text-xl font-black"}>{item.source === "curated" ? `${item.category}作品` : item.title}</h2>{item.artist_id ? <Link href={`/artists/${item.artist_id}`} className="mt-1 inline-flex items-center gap-1 text-xs font-black text-purple">{item.artist_name}<ArrowUpRight size={12} /></Link> : <p className="mt-1 text-xs font-black text-purple">{item.artist_name}</p>}</div>{item.visibility === "paid" ? <LockKeyhole size={15} className="mt-1 shrink-0 text-purple" /> : communityEnabled ? <button type="button" onClick={() => setSelectedItem({ ...item, image_url: displayImage })} aria-label="查看作品与讨论" className="inline-flex min-h-11 items-center gap-1 rounded-pill px-3 text-xs font-bold text-purple hover:bg-bg"><MessageCircle size={15} />讨论</button> : <Eye size={15} className="mt-1 shrink-0 text-purple" />}</div><div className="mt-3 flex flex-wrap gap-1.5">{item.tags.slice(0, 5).map((tag) => <button key={tag} type="button" onClick={() => setQuery(tag)} className="rounded-pill bg-bg px-2.5 py-1 text-[11px] font-bold text-muted hover:text-ink">#{tag}</button>)}</div></div></article>;
     })}</div>
     {!filtered.length ? <div className="mt-6 grid min-h-52 place-items-center rounded-[28px] border border-dashed border-line bg-white text-center"><div><Images className="mx-auto text-purple" /><p className="mt-3 font-display text-xl font-black">没有匹配的作品</p><p className="mt-2 text-sm text-muted">试试减少一个分类，或用空格组合特征，如“银发 蓝眼”。</p><button type="button" onClick={clearFilters} className="mt-2 text-sm font-black text-purple">清除筛选</button></div></div> : null}
     {selectedItem ? <div role="dialog" aria-modal="true" aria-labelledby="lobby-artwork-title" ref={dialogRef} className="fixed inset-0 z-[80] grid place-items-center bg-ink/88 p-3 backdrop-blur-md sm:p-6" onClick={() => setSelectedItem(null)}>
       <div className="relative max-h-[92dvh] w-full max-w-5xl overflow-y-auto rounded-[24px] bg-white shadow-2xl" onClick={(event) => event.stopPropagation()}>
         <button type="button" onClick={() => setSelectedItem(null)} aria-label="关闭大图" className="sticky left-full top-3 z-10 mr-3 grid size-11 shrink-0 place-items-center rounded-full bg-white text-ink shadow-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple"><X size={20} /></button>
         <img width={selectedItem.width} height={selectedItem.height} src={selectedItem.image_url} alt={selectedItem.title} className="mx-auto -mt-11 max-h-[62dvh] w-auto max-w-full object-contain" />
-        <div className="p-5 sm:p-6"><div className="flex flex-wrap items-center gap-2"><span className="rounded-pill bg-purple/10 px-3 py-1 text-xs font-black text-purple">{creationLabel(selectedItem)}</span><span className="text-xs font-bold text-muted">{selectedItem.category}</span></div><h2 id="lobby-artwork-title" className="mt-3 font-display text-2xl font-black">{selectedItem.title}</h2><p className="mt-1 text-sm font-semibold text-muted">{selectedItem.artist_name}</p>
+        <div className="p-5 sm:p-6"><div className="flex flex-wrap items-center gap-2"><span className="rounded-pill bg-purple/10 px-3 py-1 text-xs font-black text-purple">{creationLabel(selectedItem)}</span><span className="text-xs font-bold text-muted">{selectedItem.category}</span></div><h2 id="lobby-artwork-title" className={selectedItem.source === "curated" ? "sr-only" : "mt-3 font-display text-2xl font-black"}>{selectedItem.source === "curated" ? `${selectedItem.category}作品详情` : selectedItem.title}</h2><p className="mt-1 text-sm font-semibold text-muted">{selectedItem.artist_name}</p>
           {selectedItem.facets ? <div className="mt-4 rounded-[18px] border border-line p-4">
             <dl className="grid gap-3 text-sm sm:grid-cols-2">
               {[["绘画技法 / 效果", selectedItem.facets.techniques.join(" · ")], ["人物特征", selectedItem.facets.traits.join(" · ")], ["整体色调", selectedItem.facets.tones.join(" · ")], ["角色来源", selectedItem.facets.origin.name]].map(([label, value]) => <div key={label}><dt className="text-xs font-bold text-muted">{label}</dt><dd className="mt-1 font-semibold">{value}</dd></div>)}
@@ -198,12 +200,13 @@ export function LobbyGallery({ items }: { items: LobbyItem[] }) {
             <p className="mt-1 text-xs leading-5 text-muted">技法标签描述画面效果；AI / 非 AI 标记依据来源记录。</p>
           </div> : null}
           {selectedItem.attribution ? <div className="mt-4 space-y-2 rounded-[18px] bg-bg p-4 text-sm leading-6">
-            <p><strong>来源署名：</strong>{selectedItem.attribution.creator} · 外部精选展示</p>
+            <p><strong>来源署名：</strong>{selectedItem.attribution.creator} · {selectedItem.attribution.origin_type === "generated" ? "本站 AI 创作" : "外部精选展示"}</p>
             <p className="flex flex-wrap gap-x-4 gap-y-1"><a href={selectedItem.attribution.source_url} target="_blank" rel="noopener noreferrer" className="font-bold text-purple underline underline-offset-4">查看原作与来源 ↗</a><a href={selectedItem.attribution.license_url} target="_blank" rel="noopener noreferrer" className="font-bold text-purple underline underline-offset-4">{selectedItem.attribution.license} 授权条款 ↗</a></p>
             <p className="text-xs text-muted">{selectedItem.attribution.changes}</p>
             <p className="text-xs text-muted">{selectedItem.attribution.creation_evidence}</p>
-            <p className="text-xs text-muted">转载精选不代表作者入驻或推荐本平台。再次使用请遵守原作许可。</p>
+            <p className="text-xs text-muted">{selectedItem.attribution.origin_type === "generated" ? "效果图仅作展示，不代表实际商品或已交付案例。" : "转载精选不代表作者入驻或推荐本平台。再次使用请遵守原作许可。"}</p>
           </div> : <p className="mt-4 text-sm text-muted">暂未提供可核实的创作方式及转载授权信息，请联系作者确认使用范围。</p>}
+          {selectedItem.visibility === "public" ? <DiscussionPanel key={selectedItem.id} kind={selectedItem.source === "curated" ? "curated" : "portfolio"} subjectId={selectedItem.id} /> : null}
         </div>
       </div>
     </div> : null}

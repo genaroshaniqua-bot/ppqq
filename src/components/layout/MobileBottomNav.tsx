@@ -1,5 +1,6 @@
 "use client";
 
+import { communityEnabled } from "@/lib/community";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Brush, Home, Images, LayoutDashboard, MessageCircle, ShieldCheck, ShoppingBag, Store, UserRound } from "lucide-react";
@@ -9,7 +10,7 @@ import { useRoleWorkspace } from "@/components/auth/RoleWorkspaceProvider";
 const marketplaceItems = [
   { href: "/home", label: "首页", icon: Home },
   { href: "/lobby", label: "大厅", icon: Images },
-  { href: "/create", label: "发布", icon: Brush },
+  communityEnabled ? { href: "/community", label: "社区", icon: MessageCircle } : { href: "/create", label: "发布", icon: Brush },
   { href: "/market", label: "商店", icon: ShoppingBag },
   { href: "/commissions", label: "约稿", icon: Store },
   { href: "/profile", label: "我的", icon: UserRound }

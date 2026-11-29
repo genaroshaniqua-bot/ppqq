@@ -1,5 +1,6 @@
 "use client";
 
+import { communityEnabled } from "@/lib/community";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, Brush, Crown, LayoutDashboard, Search, ShieldCheck, UserRound } from "lucide-react";
@@ -18,7 +19,7 @@ const marketplaceNavItems = [
   { href: "/market", label: "商店" },
   { href: "/create", label: "发布需求" },
   { href: "/studio", label: "创作功能" },
-  { href: "/pricing", label: "定价" }
+  communityEnabled ? { href: "/community", label: "社区" } : { href: "/pricing", label: "定价" }
 ];
 
 const artistNavItems = [
@@ -37,6 +38,7 @@ const adminNavItems = [
   { href: "/admin/requests", label: "需求审核" },
   { href: "/admin/disputes", label: "委托争议" },
   { href: "/admin/trust", label: "信任安全" },
+  ...(communityEnabled ? [{ href: "/admin/community", label: "社区管理" }] : []),
   { href: "/admin/compliance", label: "主体合规" },
   { href: "/admin/shop", label: "商品订单" },
   { href: "/admin/operations", label: "运维客服" },

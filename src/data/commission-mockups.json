@@ -1,0 +1,82 @@
+[
+  {
+    "id": "weiming-ai-20261130-standee",
+    "title": "亚克力立牌",
+    "imageUrl": "/images/lobby-generated/standee.webp",
+    "category": "立绘",
+    "tags": [
+      "立绘"
+    ],
+    "description": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+  },
+  {
+    "id": "weiming-ai-20261130-poster",
+    "title": "装裱海报",
+    "imageUrl": "/images/lobby-generated/poster.webp",
+    "category": "海报",
+    "tags": [
+      "海报"
+    ],
+    "description": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+  },
+  {
+    "id": "weiming-ai-20261130-avatar",
+    "title": "头像应用",
+    "imageUrl": "/images/lobby-generated/avatar.webp",
+    "category": "头像",
+    "tags": [
+      "头像"
+    ],
+    "description": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+  },
+  {
+    "id": "weiming-ai-20261130-badge",
+    "title": "表情徽章",
+    "imageUrl": "/images/lobby-generated/badge.webp",
+    "category": "徽章",
+    "tags": [
+      "徽章"
+    ],
+    "description": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+  },
+  {
+    "id": "weiming-ai-20261130-live2d",
+    "title": "虚拟形象参考",
+    "imageUrl": "/images/lobby-generated/live2d.webp",
+    "category": "Live2D",
+    "tags": [
+      "Live2D"
+    ],
+    "description": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。 仅展示形象或外观，不提供可运行的 Live2D / 3D 模型文件。"
+  },
+  {
+    "id": "weiming-ai-20261130-model",
+    "title": "手办模型效果参考",
+    "imageUrl": "/images/lobby-generated/model.webp",
+    "category": "3D模型",
+    "tags": [
+      "3D模型"
+    ],
+    "description": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。 仅展示形象或外观，不提供可运行的 Live2D / 3D 模型文件。"
+  },
+  {
+    "id": "weiming-ai-20261130-book",
+    "title": "印刷设定集",
+    "imageUrl": "/images/lobby-generated/book.webp",
+    "category": "设定",
+    "tags": [
+      "设定"
+    ],
+    "description": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+  },
+  {
+    "id": "weiming-ai-20261130-shirt",
+    "title": "服饰印花",
+    "imageUrl": "/images/lobby-generated/shirt.webp",
+    "category": "周边",
+    "tags": [
+      "周边"
+    ],
+    "description": "本站使用 AI 按原创设定生成，未指定现有游戏、动漫角色或画师风格。 此图为应用效果示意，不代表已有实物成品或可售商品。"
+  }
+]

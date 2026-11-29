@@ -1,4 +1,5 @@
 "use client";
+import { DiscussionPanel } from "@/components/community/DiscussionPanel";
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
@@ -281,7 +282,7 @@ function ProductQuickView({ product, quantity, saving, onClose, onSetQuantity }:
 
         <span className="mt-8 inline-flex w-fit items-center gap-2 rounded-pill bg-pink px-3 py-2 text-xs font-black text-white"><DeliveryIcon size={14} aria-hidden="true" />{product.kind === "digital" ? "数字商品" : "实体周边"}</span>
         <h2 id="quick-product-title" className="mt-4 font-display text-4xl font-black leading-tight tracking-[-0.03em] sm:text-5xl">{product.title}</h2>
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-bold text-muted"><span>★ 5.0</span><span>{product.stock === null ? "持续供应" : `库存 ${product.stock}`}</span></div>
+        <div className="mt-4 flex flex-wrap items-center gap-4 text-sm font-bold text-muted"><span>{product.stock === null ? "持续供应" : `库存 ${product.stock}`}</span></div>
 
         <div className="mt-8 rounded-[22px] bg-white p-5 shadow-soft">
           <p className="text-xs font-black text-muted">商品价格</p><p className="mt-1 font-display text-4xl font-black">¥{product.price}</p>
@@ -297,6 +298,7 @@ function ProductQuickView({ product, quantity, saving, onClose, onSetQuantity }:
         <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto]"><Button type="button" disabled={saving || (!available && quantity === 0)} onClick={() => onSetQuantity(product.id, Math.max(1, quantity))} className="min-h-14 w-full bg-lime text-base text-ink hover:bg-primary"><ShoppingBag size={18} />{quantity > 0 ? "已加入购物车" : "加入购物车"}</Button><Link href={`/market/${product.id}`} className="inline-flex min-h-14 items-center justify-center gap-2 rounded-pill border border-line bg-white px-5 text-sm font-black">完整详情<ExternalLink size={15} /></Link></div>
 
         <div className="mt-7 rounded-[20px] border border-line bg-white p-4"><div className="flex items-center gap-3"><DeliveryIcon size={19} className="text-primary" /><div><p className="text-sm font-black">{product.kind === "digital" ? "付款后安全交付" : "确认地址后安排配送"}</p><p className="mt-1 text-xs font-semibold leading-5 text-muted">收款服务暂未开放。现有订单可查看交付与售后记录。</p></div></div></div>
+        <DiscussionPanel kind="product" subjectId={product.id} />
       </div>
     </section>
   </div>;

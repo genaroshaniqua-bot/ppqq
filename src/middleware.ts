@@ -7,6 +7,7 @@ const publicPath = (pathname: string) =>
   pathname === "/reset-password" ||
   pathname.startsWith("/auth/") ||
   pathname === "/lobby" ||
+  pathname === "/community" || pathname.startsWith("/community/") || pathname.startsWith("/artworks/") ||
   pathname === "/trust" ||
   pathname === "/api/health" ||
   pathname.startsWith("/legal/") ||
@@ -68,6 +69,7 @@ export async function middleware(request: NextRequest) {
       pathname.startsWith("/profile") ||
       pathname.startsWith("/artists/") ||
       pathname === "/lobby" ||
+      pathname === "/community" || pathname.startsWith("/community/") || pathname.startsWith("/artworks/") ||
       pathname === "/trust" ||
       pathname === "/support" ||
       pathname.startsWith("/legal/") ||
