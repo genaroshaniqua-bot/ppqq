@@ -1,5 +1,6 @@
 "use client";
 
+import { socialEnabled } from "@/lib/social";
 import { communityEnabled } from "@/lib/community";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,7 +20,7 @@ const marketplaceNavItems = [
   { href: "/market", label: "商店" },
   { href: "/create", label: "发布需求" },
   { href: "/studio", label: "创作功能" },
-  communityEnabled ? { href: "/community", label: "社区" } : { href: "/pricing", label: "定价" }
+  communityEnabled ? { href: "/community", label: "社区" } : socialEnabled ? { href: "/events", label: "共创" } : { href: "/pricing", label: "定价" }
 ];
 
 const artistNavItems = [
@@ -32,6 +33,7 @@ const artistNavItems = [
 ];
 
 const adminNavItems = [
+  ...(socialEnabled ? [{ href: "/admin/social", label: "创作互动" }] : []),
   { href: "/admin", label: "管理总览" },
   { href: "/admin/users", label: "用户权限" },
   { href: "/admin/services", label: "服务审核" },

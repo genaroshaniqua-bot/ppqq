@@ -1,3 +1,4 @@
+import { ArtistFollow } from "@/components/social/ArtistFollow";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BadgeCheck, CalendarDays, Clock3, Images, MessageSquareText, Star } from "lucide-react";
@@ -38,6 +39,7 @@ export default async function PublicArtistPage({ params }: { params: Promise<{ i
         <div className="grid gap-7 lg:grid-cols-[1fr_360px] lg:items-end">
           <div>
             <div className="flex items-center gap-4"><UserAvatar src={profile.avatar_url} name={profile.display_name} className="size-16 text-2xl ring-2 ring-white/18" /><div><p className="inline-flex items-center gap-1 text-xs font-black text-lime"><BadgeCheck size={14} aria-hidden="true" />平台审核画师</p><h1 className="mt-1 font-display text-4xl font-black sm:text-5xl">{profile.display_name}</h1></div></div>
+            <ArtistFollow artistId={id} />
             <p className="mt-5 max-w-3xl font-display text-2xl font-black leading-tight sm:text-3xl">{artist.headline ?? "用作品和清晰规则建立长期合作"}</p>
             <p className="mt-4 max-w-3xl text-sm font-semibold leading-7 text-white/64">{artist.introduction ?? profile.bio ?? "画师尚未补充公开介绍。"}</p>
           </div>

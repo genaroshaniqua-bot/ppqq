@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { MessageCircle, Reply, RefreshCw } from 'lucide-react';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
@@ -20,6 +21,7 @@ function ActiveDiscussionPanel({ kind, subjectId, locked = false }: { kind: Disc
   const [message, setMessage] = useState('');
   const [more, setMore] = useState(false);
   const fieldId = useId();
+  const pathname = usePathname();
   const field = useRef<HTMLTextAreaElement>(null);
   const generation = useRef(0);
   const invalidate = useCallback(() => { generation.current++; }, []);
@@ -70,7 +72,7 @@ function ActiveDiscussionPanel({ kind, subjectId, locked = false }: { kind: Disc
       {reply ? <div className="flex items-center justify-between gap-3 rounded-xl bg-bg px-3 text-sm"><span>回复 {reply.author_name}</span><button type="button" className="min-h-11 px-2" onClick={() => setReply(null)}>取消回复</button></div> : null}
       <label htmlFor={fieldId} className="block text-sm font-bold">{locked ? '该话题已暂停回复' : '你的想法'}</label><textarea id={fieldId} ref={field} value={body} onChange={e => setBody(e.target.value)} disabled={locked || busy} maxLength={2000} rows={3} placeholder="分享具体感受，也可以向作者提问…" className="mt-2 w-full rounded-2xl border border-line bg-bg p-3 text-sm leading-6 focus:border-purple focus:outline-none focus:ring-2 focus:ring-purple/20" />
       <div className="flex items-center justify-between"><span className="text-xs text-muted">{body.length} / 2000</span><Button disabled={locked || busy || !body.trim() || !!error} type="submit">{busy ? '发布中…' : '发布讨论'}</Button></div>
-    </form> : <Link href={`/login?next=${encodeURIComponent(typeof window === 'undefined' ? '/lobby' : window.location.pathname + window.location.search)}`} className="mt-4 inline-flex min-h-11 items-center rounded-pill bg-ink px-5 text-sm font-bold text-white">登录后参与讨论</Link>}
+    </form> : <Link href={`/login?next=${encodeURIComponent(pathname)}`} className="mt-4 inline-flex min-h-11 items-center rounded-pill bg-ink px-5 text-sm font-bold text-white">登录后参与讨论</Link>}
     {message ? <p role="status" className="mt-3 text-sm text-purple">{message}</p> : null}
     {error ? <p role="alert" className="mt-5 rounded-xl bg-bg p-4 text-sm">{error}</p> : null}
     <div className="mt-5 divide-y divide-line">{rows.map(row => <article key={row.id} id={`comment-${row.id}`} className="py-4">

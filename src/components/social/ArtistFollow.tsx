@@ -1,0 +1,16 @@
+'use client';
+import Link from 'next/link';
+import {useState} from 'react';
+import {UserPlus,UserCheck} from 'lucide-react';
+import {socialEnabled,socialError} from '@/lib/social';
+import {createSupabaseBrowserClient} from '@/lib/supabase/client';
+import {Button} from '@/components/ui/Button';
+import {useSocialQuery,useSocialSession,QueryState,SocialPending} from './SocialShared';
+function ActiveFollow({artistId}:{artistId:string}){
+ const {userId,ready}=useSocialSession();const state=useSocialQuery<{follower_count:number;following:boolean}>('get_artist_follow_state',{target_artist:artistId});const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');const following=state.data[0]?.following??false;
+ async function toggle(){setBusy(true);setMessage('');try{const {error}=await createSupabaseBrowserClient().rpc('set_artist_follow',{target_artist:artistId,desired:!following});if(error)setMessage(socialError(error));else state.reload();}catch{setMessage(socialError(null));}finally{setBusy(false);}}
+ return <div className="mt-4 rounded-2xl bg-white p-4 text-ink"><div className="flex flex-wrap items-center gap-3">{!ready?<span>正在读取关注状态…</span>:userId===artistId?<span className="text-sm">你的画师主页</span>:userId?<Button variant={following?'secondary':'primary'} disabled={busy||state.loading||!!state.error} onClick={toggle} aria-pressed={following}>{following?<UserCheck size={16}/>:<UserPlus size={16}/>} {busy?'保存中…':following?'已关注 · 取消关注':'关注画师'}</Button>:<Link href={`/login?next=${encodeURIComponent('/artists/'+artistId)}`} className="inline-flex min-h-11 items-center font-bold text-purple">登录后关注</Link>}{!state.loading&&!state.error?<span className="text-sm text-muted">{state.data[0]?.follower_count??0} 人关注</span>:null}</div>{message?<p role="status" className="mt-2 text-sm">{message}</p>:null}<QueryState loading={false} error={state.error} retry={state.reload}/></div>;
+}
+export function ArtistFollow(props:{artistId:string}){return socialEnabled?<ActiveFollow {...props}/>:null;}
+function FollowingList(){const [page,setPage]=useState(0);const rows=useSocialQuery<{artist_id:string;display_name:string;headline:string;latest_work_at:string|null}>('get_followed_artists',{page_number:page});return <div className="mx-auto max-w-5xl px-4 py-8"><h1 className="text-3xl font-black">我关注的画师</h1><p className="mt-3 text-sm text-muted">关注记录仅自己可见。进入画师主页查看最新公开作品。</p><QueryState {...rows} empty={!rows.data.length} retry={rows.reload}/><div className="mt-6 grid gap-4 sm:grid-cols-2">{rows.data.map(row=><article key={row.artist_id} className="rounded-3xl border border-line bg-white p-6"><h2 className="text-xl font-black"><Link href={`/artists/${row.artist_id}`}>{row.display_name||'画师'}</Link></h2><p className="mt-2 text-sm text-muted">{row.headline}</p><p className="mt-4 text-xs text-muted">{row.latest_work_at?`最近公开作品：${new Date(row.latest_work_at).toLocaleDateString('zh-CN')}`:'还没有公开作品'}</p><ArtistFollow artistId={row.artist_id}/></article>)}</div><div className="mt-5 flex gap-3"><Button variant="secondary" disabled={!page||rows.loading} onClick={()=>setPage(p=>p-1)}>上一页</Button><Button variant="secondary" disabled={rows.data.length<30||rows.loading} onClick={()=>setPage(p=>p+1)}>下一页</Button></div></div>;}
+export function FollowingPage(){return socialEnabled?<FollowingList/>:<SocialPending/>;}

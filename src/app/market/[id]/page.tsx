@@ -1,3 +1,5 @@
+import { SaveToCollection } from "@/components/social/Collections";
+import { PhotoReviews } from "@/components/social/PhotoReviews";
 import { DiscussionPanel } from "@/components/community/DiscussionPanel";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,6 +31,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <div className="p-5 sm:p-7"><p className="text-xs font-black uppercase tracking-[0.16em] text-primary">Creator product</p><h1 className="mt-2 font-display text-4xl font-black tracking-[-0.03em] sm:text-5xl">{product.title}</h1><p className="mt-4 text-sm font-semibold leading-7 text-muted">{product.description}</p><div className="mt-6 flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs font-bold text-muted">商品价格</p><p className="font-display text-4xl font-black">¥{product.price}</p></div><span className="rounded-pill bg-lime px-4 py-2 text-xs font-black">{product.stock === null ? "无库存限制" : `库存 ${product.stock}`}</span></div></div>
           </section>
           <section className="grid gap-3 sm:grid-cols-3"><article className="rounded-[20px] border border-line bg-white p-4"><ShieldCheck size={20} className="text-primary" /><h2 className="mt-3 text-sm font-black">订单留痕</h2><p className="mt-1 text-xs font-semibold leading-5 text-muted">支付、交付和退款状态均保存到订单。</p></article><article className="rounded-[20px] border border-line bg-white p-4"><DeliveryIcon size={20} className="text-purple" /><h2 className="mt-3 text-sm font-black">{product.kind === "physical" ? "配送履约" : "安全交付"}</h2><p className="mt-1 text-xs font-semibold leading-5 text-muted">{product.kind === "physical" ? "结算时保存地址快照和物流信息。" : "支持私有文件或限时下载链接。"}</p></article><article className="rounded-[20px] border border-line bg-white p-4"><Package size={20} className="text-pink" /><h2 className="mt-3 text-sm font-black">支付状态</h2><p className="mt-1 text-xs font-semibold leading-5 text-muted">收款暂未开放，可先咨询和加入购物车。</p></article></section>
+          <SaveToCollection kind="product" id={product.id} />
+          {product.kind === "physical" ? <PhotoReviews productId={product.id} /> : null}
           <DiscussionPanel kind="product" subjectId={product.id} />
         </div>
         <aside className="space-y-5 lg:sticky lg:top-24 lg:h-fit">

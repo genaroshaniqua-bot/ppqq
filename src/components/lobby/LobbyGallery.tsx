@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Eye, Images, LoaderCircle, LockKeyhole, MessageCircle, Search, Sparkles, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { SaveToCollection } from "@/components/social/Collections";
 import { DiscussionPanel } from "@/components/community/DiscussionPanel";
 import { signPortfolioImage } from "@/lib/portfolio-media";
 
@@ -206,6 +207,7 @@ export function LobbyGallery({ items }: { items: LobbyItem[] }) {
             <p className="text-xs text-muted">{selectedItem.attribution.creation_evidence}</p>
             <p className="text-xs text-muted">{selectedItem.attribution.origin_type === "generated" ? "效果图仅作展示，不代表实际商品或已交付案例。" : "转载精选不代表作者入驻或推荐本平台。再次使用请遵守原作许可。"}</p>
           </div> : <p className="mt-4 text-sm text-muted">暂未提供可核实的创作方式及转载授权信息，请联系作者确认使用范围。</p>}
+          {selectedItem.visibility === "public" ? <SaveToCollection kind={selectedItem.source === "curated" ? "curated" : "portfolio"} id={selectedItem.id} /> : null}
           {selectedItem.visibility === "public" ? <DiscussionPanel key={selectedItem.id} kind={selectedItem.source === "curated" ? "curated" : "portfolio"} subjectId={selectedItem.id} /> : null}
         </div>
       </div>

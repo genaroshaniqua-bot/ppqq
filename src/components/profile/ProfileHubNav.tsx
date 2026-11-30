@@ -1,11 +1,13 @@
 "use client";
 
+import { socialEnabled } from "@/lib/social";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Brush, LayoutDashboard, Palette, Settings2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
+  ...(socialEnabled ? [{ href: "/profile/following", label: "关注画师", icon: Brush }, { href: "/profile/collections", label: "收藏夹", icon: Palette }] : []),
   { href: "/profile", label: "总览", icon: LayoutDashboard, exact: true },
   { href: "/profile/settings", label: "账户资料", icon: Settings2 },
   { href: "/profile/artist-application", label: "画师入驻", icon: Brush },

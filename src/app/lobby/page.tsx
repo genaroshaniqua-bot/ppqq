@@ -1,3 +1,4 @@
+import { SocialLinks } from "@/components/social/SocialLinks";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { LobbyGallery, type LobbyItem } from "@/components/lobby/LobbyGallery";
 import { resolvePortfolioImage } from "@/lib/portfolio-media";
@@ -25,5 +26,5 @@ export default async function LobbyPage() {
     return { ...item, image_url: imageUrl, media_reference: item.image_url, artist_name: profile?.display_name ?? "WEIMING 画师", artist_avatar: profile?.avatar_url ?? null, source: "portfolio" } as LobbyItem;
   }));
   const items = [...licensedCurated, ...portfolioItems];
-  return <div className="mx-auto w-full min-w-0 max-w-[1440px] px-3 py-4 sm:px-6 sm:py-8 lg:px-8"><LobbyGallery items={items} /></div>;
+  return <div className="mx-auto w-full min-w-0 max-w-[1440px] px-3 py-4 sm:px-6 sm:py-8 lg:px-8"><SocialLinks /><LobbyGallery items={items} /></div>;
 }
