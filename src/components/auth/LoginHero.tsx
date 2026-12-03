@@ -23,6 +23,7 @@ const PENDING_LEGAL_CONSENT_KEY = "weiming-pending-legal-consent-2026-07-28";
 
 export function LoginHero() {
   const router = useRouter();
+  const [isReady, setIsReady] = useState(false);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [mode, setMode] = useState<"login" | "register">("login");
   const [entryRole, setEntryRole] = useState<WorkspaceRole>("user");
@@ -31,6 +32,7 @@ export function LoginHero() {
   const [customBackground, setCustomBackground] = useState<{ url: string; type: string } | null>(null);
 
   useEffect(() => {
+    setIsReady(true);
     if (new URLSearchParams(window.location.search).get("reason") === "suspended") {
       setAuthMessage({ type: "error", text: "账号资料无法读取或账户已暂停，请稍后重试或联系平台。" });
     }
@@ -62,6 +64,7 @@ export function LoginHero() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!isReady || isSigningIn) return;
     setIsSigningIn(true);
     setAuthMessage(null);
 
@@ -244,6 +247,8 @@ export function LoginHero() {
           </div>
 
           <form
+            method="post"
+            action="/login"
             onSubmit={handleSubmit}
             className="rounded-[24px] border border-white/18 bg-black/[0.62] p-5 shadow-[0_30px_90px_rgba(0,0,0,0.35)] backdrop-blur-2xl animate-[fadeSlideUp_0.8s_ease_0.6s_both] sm:p-6"
           >
@@ -312,6 +317,7 @@ export function LoginHero() {
                 name="email"
                 type="email"
                 autoComplete="email"
+                disabled={!isReady || isSigningIn}
                 required
                 placeholder="name@example.com"
                 className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/35"
@@ -328,6 +334,7 @@ export function LoginHero() {
                 name="password"
                 type="password"
                 autoComplete="current-password"
+                disabled={!isReady || isSigningIn}
                 required
                 minLength={6}
                 placeholder="至少 6 位字符"
@@ -348,13 +355,13 @@ export function LoginHero() {
 
             <button
               type="submit"
-              disabled={isSigningIn}
+              disabled={!isReady || isSigningIn}
               className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[16px] bg-white px-5 text-sm font-black text-black transition hover:scale-[1.01] hover:bg-lime disabled:cursor-wait disabled:opacity-70"
             >
-              {isSigningIn ? (
+              {!isReady || isSigningIn ? (
                 <>
                   <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />
-                  正在进入
+                  {isReady ? "正在进入" : "正在准备登录"}
                 </>
               ) : (
                 <>
@@ -391,6 +398,7 @@ export function LoginHero() {
             ) : null}
 
             <p className="mt-4 text-center text-xs text-white/50">使用邮箱和密码登录。首次注册可能需要完成邮箱验证。</p>
+            <noscript><p className="mt-3 text-center text-xs text-white/70">请启用 JavaScript 后登录。</p></noscript>
           </form>
         </div>
       </div>
