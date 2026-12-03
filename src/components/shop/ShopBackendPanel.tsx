@@ -1,4 +1,6 @@
 "use client";
+import { socialEnabled } from "@/lib/social";
+import { SaveToCollection } from "@/components/social/Collections";
 import { DiscussionPanel } from "@/components/community/DiscussionPanel";
 
 import Link from "next/link";
@@ -239,7 +241,7 @@ export function ShopBackendPanel({ view = "all" }: { view?: ShopPanelView }) {
         const digitalOnly = items.length > 0 && items.every((item) => products.find((product) => product.id === item.product_id)?.kind === "digital");
         return <article key={order.id} className="rounded-[18px] bg-bg p-4">
           <div className="flex justify-between gap-3"><div><p className="text-sm font-black">订单 {order.id.slice(0,8)}</p><p className="mt-2 font-display text-2xl font-black">¥{order.amount}</p></div><p className="text-xs font-bold text-primary">{order.payment_status === "paid" ? "模拟支付成功" : order.payment_status === "refunded" ? "已退款" : order.payment_status} · {{processing:"处理中",shipped:"已发货",delivered:"已交付",completed:"已完成",refunded:"已退款"}[order.fulfillment_status] ?? order.fulfillment_status}</p></div>
-          <div className="mt-3 space-y-2">{items.map((item) => <div key={item.id} className="flex justify-between rounded-[14px] bg-white px-3 py-2 text-xs font-bold"><span>{products.find((product) => product.id === item.product_id)?.title ?? "商品"} × {item.quantity}</span><span>¥{Number(item.unit_price) * item.quantity}</span></div>)}</div>
+          <div className="mt-3 space-y-2">{items.map((item) => <div key={item.id} className="flex justify-between rounded-[14px] bg-white px-3 py-2 text-xs font-bold"><span>{products.find((product) => product.id === item.product_id)?.title ?? "商品"} × {item.quantity}</span><span>¥{Number(item.unit_price) * item.quantity}{socialEnabled ? <Link href={`/market/${item.product_id}#buyer-photos`} className="ml-3 inline-flex min-h-11 items-center text-purple">查看实拍评价资格</Link> : null}</span></div>)}</div>
           {order.shipping_address ? <div className="mt-3 rounded-[14px] bg-blue/5 p-3 text-xs font-semibold leading-5 text-muted"><p className="font-black text-blue">收货地址快照</p><p className="mt-1">{order.shipping_address.recipient_name} · {order.shipping_address.phone}<br />{order.shipping_address.region} {order.shipping_address.detail}</p></div> : null}
           {order.delivery_method ? <div className="mt-3 rounded-[14px] border border-primary/20 bg-white p-3 text-xs font-semibold leading-5 text-muted"><p className="font-black text-ink">{order.delivery_method === "shipping" ? "物流信息" : "数字交付资料"}</p>{order.digital_download_url ? <a href={order.digital_download_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 font-black text-purple">打开下载地址 <ExternalLink size={12} /></a> : null}{order.delivery_file_path ? <><Button type="button" variant="secondary" className="mt-2" onClick={() => createDownloadLink(order.id, order.delivery_file_path!)}>生成 10 分钟下载链接</Button>{downloadLinks[order.id] ? <a href={downloadLinks[order.id]} target="_blank" rel="noreferrer" className="mt-2 block font-black text-purple">下载私有文件 <ExternalLink className="inline" size={12} /></a> : null}</> : null}{order.tracking_number ? <p className="mt-2">{order.tracking_company} · {order.tracking_number}</p> : null}<p className="mt-1">{order.delivery_note}</p></div> : null}
           {(showSeller || view === "admin") && ownProducts && order.fulfillment_status === "processing" ? <FulfillmentForm orderId={order.id} digital={digitalOnly} saving={saving} onSubmit={submitFulfillment} onFileSubmit={uploadDeliveryFile} /> : null}
@@ -298,6 +300,8 @@ function ProductQuickView({ product, quantity, saving, onClose, onSetQuantity }:
         <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto]"><Button type="button" disabled={saving || (!available && quantity === 0)} onClick={() => onSetQuantity(product.id, Math.max(1, quantity))} className="min-h-14 w-full bg-lime text-base text-ink hover:bg-primary"><ShoppingBag size={18} />{quantity > 0 ? "已加入购物车" : "加入购物车"}</Button><Link href={`/market/${product.id}`} className="inline-flex min-h-14 items-center justify-center gap-2 rounded-pill border border-line bg-white px-5 text-sm font-black">完整详情<ExternalLink size={15} /></Link></div>
 
         <div className="mt-7 rounded-[20px] border border-line bg-white p-4"><div className="flex items-center gap-3"><DeliveryIcon size={19} className="text-primary" /><div><p className="text-sm font-black">{product.kind === "digital" ? "付款后安全交付" : "确认地址后安排配送"}</p><p className="mt-1 text-xs font-semibold leading-5 text-muted">收款服务暂未开放。现有订单可查看交付与售后记录。</p></div></div></div>
+        <SaveToCollection kind="product" id={product.id} />
+        <Link href={`/market/${product.id}#buyer-photos`} className="mt-3 inline-flex min-h-11 items-center font-bold text-purple">查看商品详情{socialEnabled ? "与实拍评价" : ""} →</Link>
         <DiscussionPanel kind="product" subjectId={product.id} />
       </div>
     </section>

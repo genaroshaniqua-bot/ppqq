@@ -173,7 +173,7 @@ async function main() {
   assert.equal((await as('authenticated',artist,`select * from public.get_public_commission_market()`)).rows.length,0);passed++;
   assert.equal((await as('anon',null,`select * from public.get_discussion_comments('portfolio','${publicWork}')`)).rows.length,0);passed++;
   const helpers=(await db.query(`select p.proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.prosecdef and has_function_privilege('anon',p.oid,'execute') order by p.proname`)).rows.map(x=>x.proname);
-  assert.deepEqual(helpers,['can_access_shop_delivery','can_read_discussion_subject','can_read_shop_order','get_community_topics','get_discussion_comments','is_admin']);passed++;
+  assert.deepEqual(helpers,['can_access_shop_delivery','can_read_collection','can_read_discussion_subject','can_read_review_photo','can_read_shop_order','get_artist_follow_state','get_community_topics','get_discussion_comments','get_oc_entries','get_product_photo_reviews','is_admin','list_art_collections']);passed++;
   console.log(`Security regression passed: ${passed} checks; all migrations replayed on isolated PostgreSQL.`);
 }
 try { await main(); } catch(e) { console.error(e.message); process.exitCode=1; } finally { await db.close(); }
